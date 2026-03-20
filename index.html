@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎮 GameSearch Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://rawg.io/apidocs" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0c0c0c 0%,#1a1a2e 50%,#16213e 100%);color:#fff;min-height:100vh;padding:20px}.container{max-width:1400px;margin:0 auto}h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:700;background:linear-gradient(135deg,#00d4ff 0%,#ff00ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:30px;text-align:center;animation:glow 2s ease-in-out infinite alternate}@keyframes glow{0%,100%{filter:drop-shadow(0 0 20px #00d4ff50)}50%{filter:drop-shadow(0 0 30px #ff00ff50)}}.search-section{display:flex;gap:20px;margin:30px 0;flex-wrap:wrap;justify-content:center;align-items:center}#search{padding:16px 24px;flex:1;max-width:400px;font-size:1rem;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:2px solid rgba(255,255,255,.15);border-radius:30px;color:#fff;outline:0;transition:all .3s}#search:focus{border-color:#00d4ff;box-shadow:0 0 25px #00d4ff40}.btn-primary{padding:16px 28px;font-weight:600;border:none;border-radius:30px;background:linear-gradient(135deg,#00d4ff,#0099cc);color:#fff;cursor:pointer;transition:all .3s;box-shadow:0 8px 25px #00d4ff30}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 35px #00d4ff40}.filters{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0}.filter-group{background:rgba(255,255,255,.05);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:12px 16px;display:flex;gap:8px;align-items:center;font-size:.9rem}.filter-btn{padding:8px 16px;border:1px solid rgba(255,255,255,.2);border-radius:15px;background:rgba(255,255,255,.05);color:#fff;cursor:pointer;transition:all .3s;font-size:.85rem}.filter-btn:hover,.filter-btn.active{background:linear-gradient(135deg,#00d4ff,#0099cc);border-color:#00d4ff;box-shadow:0 5px 15px #00d4ff30;transform:translateY(-1px)}.genres{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:25px 0}.genre-btn{padding:14px 20px;border:2px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.05);backdrop-filter:blur(15px);color:#fff;cursor:pointer;transition:all .3s;font-weight:500;font-size:.95rem}.genre-btn:hover{border-color:#00d4ff;background:rgba(0,212,255,.12);transform:translateY(-3px);box-shadow:0 10px 25px #00d4ff20}.genre-btn.active{background:linear-gradient(135deg,#00d4ff,#0099cc)!important;border-color:#00d4ff!important;box-shadow:0 0 20px #00d4ff40!important;transform:scale(1.02)}.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:25px;margin:30px 0}.card{background:rgba(30,41,59,.9);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px;cursor:pointer;transition:all .4s;position:relative;overflow:hidden}.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00d4ff,#ff00ff,#00ff88);transform:scaleX(0);transition:transform .4s}.card:hover::before{transform:scaleX(1)}.card:hover{transform:translateY(-10px) scale(1.02);border-color:rgba(0,212,255,.4);box-shadow:0 20px 45px rgba(0,0,0,.6),0 0 30px #00d4ff25}.card img{width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:15px;transition:transform .3s}.card:hover img{transform:scale(1.06)}.card h3{font-size:1.25rem;font-weight:600;margin-bottom:10px;line-height:1.3}.card p{color:rgba(255,255,255,.85);font-size:.92rem;margin-bottom:6px}.results-info{text-align:center;color:rgba(255,255,255,.6);margin:20px 0;font-size:.95rem}.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);z-index:1000}.modal-content{background:rgba(30,41,59,.97);backdrop-filter:blur(30px);margin:3% auto;padding:35px;width:92%;max-width:950px;border-radius:24px;border:1px solid rgba(255,255,255,.12);max-height:90vh;overflow-y:auto;position:relative}.fechar{position:absolute;top:20px;right:25px;font-size:26px;color:rgba(255,255,255,.8);cursor:pointer;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;background:rgba(255,255,255,.08)}.fechar:hover{background:rgba(255,50,50,.25);color:#ff5555;transform:rotate(90deg) scale(1.1)}.detalhe-topo{display:grid;grid-template-columns:1fr 2fr;gap:35px;margin-bottom:25px}@media(max-width:768px){.detalhe-topo{grid-template-columns:1fr;gap:25px;text-align:center}.filters,.search-section{flex-direction:column;gap:15px}}.detalhe-topo img{width:100%;max-width:320px;height:210px;object-fit:cover;border-radius:18px;box-shadow:0 20px 45px rgba(0,0,0,.7)}.info h2{font-size:2.3rem;font-weight:700;margin-bottom:18px;background:linear-gradient(135deg,#00d4ff,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.info p{font-size:1.05rem;margin-bottom:12px;color:rgba(255,255,255,.92)}.descricao{background:rgba(255,255,255,.06);padding:25px;border-radius:16px;border-left:4px solid #00d4ff;line-height:1.75;margin-top:25px}.descricao p{font-size:1.02rem;color:rgba(255,255,255,.88)}.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;gap:25px}.spinner{width:55px;height:55px;border:4px solid rgba(255,255,255,.15);border-top:4px solid #00d4ff;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:480px){.genres{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1><i class="fas fa-gamepad"></i> GameSearch Pro</h1>
+
+<h3 style="color: #4CAF50; text-align: center; font-family: Arial, sans-serif;">
+    Made by <a href="https://github.com/Sougasa" style="text-decoration: none; color: #2196F3;">Sougasa</a>
+</h3>
+
+<div class="search-section">
+<input type="text" id="search" placeholder="🔍 Buscar jogos...">
+<button class="btn-primary" onclick="applyFilters()">
+<i class="fas fa-search"></i> Filtrar
+</button>
+</div>
+
+<div class="filters">
+<div class="filter-group">
+<span>Plataformas:</span>
+<button class="filter-btn" data-filter="pc">PC</button>
+<button class="filter-btn" data-filter="playstation">PS</button>
+<button class="filter-btn" data-filter="xbox">Xbox</button>
+</div>
+<div class="filter-group">
+<span>Ano:</span>
+<button class="filter-btn" data-filter="2024">2024</button>
+<button class="filter-btn" data-filter="2023">2023</button>
+<button class="filter-btn" data-filter="2022">2022</button>
+</div>
+<div class="filter-group">
+<span>Preço:</span>
+<button class="filter-btn" data-filter="free">Grátis</button>
+<button class="filter-btn" data-filter="paid">Pago</button>
+</div>
+<button class="filter-btn" onclick="clearFilters()" style="background:rgba(255,50,50,.2);border-color:rgba(255,50,50,.4)">Limpar</button>
+</div>
+
+<h2><i class="fas fa-tags"></i> Gêneros</h2>
+<div class="genres">
+<button class="genre-btn" data-genre="action">🔥 Ação</button>
+<button class="genre-btn" data-genre="adventure">🗺️ Aventura</button>
+<button class="genre-btn" data-genre="role-playing-games-rpg">⚔️ RPG</button>
+<button class="genre-btn" data-genre="shooter">🎯 FPS</button>
+<button class="genre-btn" data-genre="horror">👻 Terror</button>
+<button class="genre-btn" data-genre="sports">⚽ Esportes</button>
+<button class="genre-btn" data-genre="racing">🏎️ Corrida</button>
+</div>
+
+<div class="results-info" id="results-info"></div>
+<div class="games" id="games"></div>
+</div>
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="fechar" onclick="fecharModal()">×</span>
+<div id="detalhes"></div>
+</div>
+</div>
+
+<script src="script.js">
+</script>
+
+
+</body>
+</html>
